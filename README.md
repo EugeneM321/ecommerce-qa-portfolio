@@ -2,6 +2,8 @@
 
 [![E-commerce QA CI](https://github.com/EugeneM321/ecommerce-qa-portfolio/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/EugeneM321/ecommerce-qa-portfolio/actions/workflows/qa.yml?query=branch%3Amain)
 
+*Independent, AI-assisted QA demonstration using synthetic data.*
+
 A flagship SDET case study about interrupted checkout. If payment is accepted but confirmation is interrupted, retrying the same attempt must return the original paid order without deducting inventory twice. The case study uses a synthetic storefront and payment simulator. Its risks draw on my sole-QA e-commerce experience.
 
 **How it is verified:** Playwright with TypeScript checks recovery in the browser. REST API tests hold two requests at the recovery handler before releasing either one. Both return the original order. An independent, read-only SQLite query confirms one paid order and stock moving from 5 to 3 once. This is transaction-level idempotency evidence for the demo.
@@ -63,3 +65,9 @@ The pull-request and main-branch workflow generates JUnit results and a job summ
 ## Project boundaries
 
 The test strategy and regression scope were authored for this portfolio. The storefront, simulated checkout, API and SQLite checks, Playwright TypeScript tests, and GitHub Actions workflow were created for this repository. All code, fixtures, and test cases are original to this portfolio. It contains no client code, internal test cases, or customer data.
+
+## Technical walkthrough
+
+**Trace an interrupted checkout.** Start with [overlapping API recovery](tests/overlapping-recovery.test.mjs), then compare the independent SQLite assertions and the [release gate](docs/risk-and-release-gate.md). The barrier lets both retries reach the handler before either proceeds. Explain why one paid order and one inventory deduction matter. The local simulator does not model a real payment provider or multiple service instances.
+
+[Back to the portfolio index](https://github.com/EugeneM321/qa-automation-portfolio)
